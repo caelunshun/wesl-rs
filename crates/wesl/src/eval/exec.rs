@@ -807,7 +807,11 @@ pub fn exec_entrypoint(
     let is_entrypoint = entrypoint.attributes.iter().any(|attr| {
         matches!(
             attr.node(),
-            Attribute::Vertex | Attribute::Fragment | Attribute::Compute
+            Attribute::Vertex
+                | Attribute::Fragment
+                | Attribute::Compute
+                | Attribute::Mesh(_)
+                | Attribute::Task
         )
     });
     if !is_entrypoint {
@@ -863,6 +867,30 @@ pub fn exec_entrypoint(
                         .map(|v| VecInstance::from(v).into()),
                     #[cfg(feature = "naga-ext")]
                     BuiltinValue::ViewIndex => inputs.view_index.map(Instance::from),
+                    #[cfg(feature = "naga-ext")]
+                    BuiltinValue::TriangleIndices => {
+                        return Err(E::OutputBuiltin(builtin));
+                    }
+                    #[cfg(feature = "naga-ext")]
+                    BuiltinValue::Vertices => {
+                        return Err(E::OutputBuiltin(builtin));
+                    }
+                    #[cfg(feature = "naga-ext")]
+                    BuiltinValue::Primitives => {
+                        return Err(E::OutputBuiltin(builtin));
+                    }
+                    #[cfg(feature = "naga-ext")]
+                    BuiltinValue::VertexCount => {
+                        return Err(E::OutputBuiltin(builtin));
+                    }
+                    #[cfg(feature = "naga-ext")]
+                    BuiltinValue::PrimitiveCount => {
+                        return Err(E::OutputBuiltin(builtin));
+                    }
+                    #[cfg(feature = "naga-ext")]
+                    BuiltinValue::MeshTaskSize => {
+                        return Err(E::OutputBuiltin(builtin));
+                    }
                     BuiltinValue::ClipDistances | BuiltinValue::FragDepth => {
                         return Err(E::OutputBuiltin(builtin));
                     }
@@ -1079,6 +1107,8 @@ impl Exec for Declaration {
                         AddressSpace::Handle => todo!("handle address space"),
                         #[cfg(feature = "naga-ext")]
                         AddressSpace::Immediate => todo!("immediate address space"),
+                        #[cfg(feature = "naga-ext")]
+                        AddressSpace::TaskPayload => todo!("task_payload address space"),
                     }
                 }
             }

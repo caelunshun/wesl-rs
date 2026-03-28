@@ -45,7 +45,11 @@ impl SyntaxUtil for TranslationUnit {
                     .any(|attr| {
                         matches!(
                             attr.node(),
-                            Attribute::Vertex | Attribute::Fragment | Attribute::Compute
+                            Attribute::Vertex
+                                | Attribute::Fragment
+                                | Attribute::Compute
+                                | Attribute::Mesh(_)
+                                | Attribute::Task
                         )
                     })
                     .then_some(&decl.ident),

@@ -115,6 +115,12 @@ impl IsConst for Attribute {
             Attribute::Type(_) => todo!(),
             #[cfg(feature = "naga-ext")]
             Attribute::EarlyDepthTest(_) => true,
+            #[cfg(feature = "naga-ext")]
+            Attribute::Mesh(_) => false, // attr on entrypoint function (never const)
+            #[cfg(feature = "naga-ext")]
+            Attribute::Task => false, // attr on entrypoint function (never const)
+            #[cfg(feature = "naga-ext")]
+            Attribute::Payload(_) => false, // attr on entrypoint function (never const)
             Attribute::Custom(attr) => attr.arguments.is_const(wesl, locals),
         }
     }

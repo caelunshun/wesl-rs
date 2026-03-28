@@ -230,6 +230,30 @@ pub(crate) fn parse_attribute(
         #[cfg(feature = "generics")]
         "type" => parse_attr_type(args).map(Attribute::Type),
         #[cfg(feature = "naga-ext")]
+        "mesh" => match one_arg(args) {
+            Some(expr) => match ident(expr) {
+                Some(id) => Ok(Attribute::Mesh(id)),
+                _ => Err(E::Attribute("mesh", "the argument must be an identifier")),
+            },
+            _ => Err(E::Attribute("mesh", "expected 1 argument")),
+        },
+        #[cfg(feature = "naga-ext")]
+        "task" => match zero_args(args) {
+            true => Ok(Attribute::Task),
+            false => Err(E::Attribute("task", "expected 0 arguments")),
+        },
+        #[cfg(feature = "naga-ext")]
+        "payload" => match one_arg(args) {
+            Some(expr) => match ident(expr) {
+                Some(id) => Ok(Attribute::Payload(id)),
+                _ => Err(E::Attribute(
+                    "payload",
+                    "the argument must be an identifier",
+                )),
+            },
+            _ => Err(E::Attribute("payload", "expected 1 argument")),
+        },
+        #[cfg(feature = "naga-ext")]
         "early_depth_test" => match args {
             Some(args) => {
                 let mut it = args.into_iter();

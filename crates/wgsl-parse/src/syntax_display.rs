@@ -311,6 +311,12 @@ impl Display for Attribute {
             Attribute::EarlyDepthTest(None) => write!(f, "@early_depth_test"),
             #[cfg(feature = "naga-ext")]
             Attribute::EarlyDepthTest(Some(e1)) => write!(f, "@early_depth_test({e1})"),
+            #[cfg(feature = "naga-ext")]
+            Attribute::Mesh(id) => write!(f, "@mesh({})", id),
+            #[cfg(feature = "naga-ext")]
+            Attribute::Task => write!(f, "@task"),
+            #[cfg(feature = "naga-ext")]
+            Attribute::Payload(id) => write!(f, "@payload({})", id),
             Attribute::Custom(custom) => {
                 let name = &custom.name;
                 let args = custom.arguments.iter().format_with("", |args, f| {

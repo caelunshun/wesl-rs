@@ -47,13 +47,14 @@ generics = ["wgsl-parse/generics"]
 #
 # List of supported naga extensions:
 # * 64-bit types: i64/u64/f64 and li, lu, lf literal suffixes
-# * extra builtins: `subgroup_id`, `num_subgroups`, `primitive_index`, `barycentric`, `barycentric_no_perspective`, `view_index`
+# * extra builtins: `subgroup_id`, `num_subgroups`, `primitive_index`, `barycentric`, `barycentric_no_perspective`, `view_index`, `triangle_indices`, `vertices`, `primitives`, `vertex_count`, `primitive_count`, `mesh_task_size`
 # * extra texel formats: see `TexelFormat`
-# * `immediate` address space
+# * `immediate` and `task_payload` address spaces
 # * `atomic` access mode for textures
 # * ray queries API (built-in functions, constants and struct types)
 # * `atomic<f32>`
 # * `texture_1d_array`, `texture_storage_1d_array`, `texture_multisampled_2d_array`
+# * mesh shader attributes: `@mesh(output_ident)`, `@task`, `@payload(payload_ident)`
 # * `subgroupBallot()` with no argument (defaults to `true`)
 naga-ext = ["wgsl-parse/naga-ext", "wgsl-types/naga-ext"]
 package = ["dep:glob", "dep:proc-macro2", "dep:quote", "dep:serde", "dep:toml"]

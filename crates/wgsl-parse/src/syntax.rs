@@ -359,6 +359,12 @@ pub enum Attribute {
     Type(TypeConstraint),
     #[cfg(feature = "naga-ext")]
     EarlyDepthTest(Option<ConservativeDepth>),
+    #[cfg(feature = "naga-ext")]
+    Mesh(Ident),
+    #[cfg(feature = "naga-ext")]
+    Task,
+    #[cfg(feature = "naga-ext")]
+    Payload(Ident),
     #[from]
     Custom(CustomAttribute),
 }

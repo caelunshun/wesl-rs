@@ -209,6 +209,10 @@ impl PtrTemplate {
                     (AddressSpace::Immediate, _) => {
                         todo!("immediate")
                     }
+                    #[cfg(feature = "naga-ext")]
+                    (AddressSpace::TaskPayload, Some(access)) => access,
+                    #[cfg(feature = "naga-ext")]
+                    (AddressSpace::TaskPayload, None) => AccessMode::ReadWrite,
                 };
                 Ok(PtrTemplate { space, ty, access })
             }
